@@ -1,0 +1,54 @@
+[project]
+name = "fastbinn"
+version = "0.1.0"
+description = "Visible neural networks (VNN) for SNP- and protein-level genetic prediction, with Integrated-Gradients attribution."
+readme = "README.md"
+requires-python = "==3.11.*"
+
+# Versions are pinned to the environment used for the manuscript.
+dependencies = [
+    "torch==2.5.1",
+    "torchvision==0.20.1",
+    "torchmetrics==1.5.2",
+    "lightning==2.4.0",
+    "captum==0.6.0",
+    "sparselinear==0.0.5",
+    "numpy==2.1.3",
+    "pandas==2.2.3",
+    "scipy==1.14.1",
+    "networkx==3.4.2",
+    "h5py==3.12.1",
+    "pyyaml==6.0.2",
+    "tqdm==4.67.0",
+    "matplotlib==3.9.2",
+    "seaborn==0.13.2",
+    "pillow==11.0.0",
+    "goatools==1.2.3",
+    "swifter==1.4.0",
+    "wandb==0.28.0",
+    # PyG C-extensions required by sparselinear (prebuilt wheels from the PyG index below).
+    "torch-scatter==2.1.2",
+    "torch-sparse==0.6.18",
+]
+
+# torch/torchvision come from the default PyPI index, which ships CUDA-enabled
+# Linux wheels (the attribution code calls .cuda() and expects a GPU).
+# For a CPU-only install, see the note in the README.
+
+[tool.uv.extra-build-dependencies]
+# goatools 1.2.3's sdist imports pkg_resources at build time but doesn't declare it.
+# setuptools >=81 dropped pkg_resources, so pin an older one that still ships it.
+goatools = ["setuptools<81"]
+
+# Prebuilt torch-scatter / torch-sparse wheels (needed by sparselinear), matched
+# to torch 2.5.1 + CUDA 12.4. For CPU or another CUDA version, change the URL
+# (see https://data.pyg.org/whl/) — e.g. torch-2.5.1+cpu.html.
+[[tool.uv.index]]
+name = "pyg"
+url = "https://data.pyg.org/whl/torch-2.5.1+cu124.html"
+format = "flat"
+explicit = true
+
+[tool.uv.sources]
+torch-scatter = { index = "pyg" }
+torch-sparse = { index = "pyg" }
