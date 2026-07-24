@@ -1,6 +1,6 @@
 # FastBINN
 
-Code for the manuscript **Leveraging multiplicity in biologically informed neural networks to uncover disease heterogeneity** (preprint on bioRxiv).
+Code for the manuscript **Leveraging multiplicity in biologically informed neural networks to uncover disease heterogeneity** ([reprint](https://www.biorxiv.org/content/10.64898/2026.07.15.738681v1) on bioRxiv).
 
 **FastBINN** is a fast biologically informed neural network based on Gene Ontology (GO) trained on the UK Biobank (UKB). We provide all code for training and interpreting the model, as well as scripts for building the GO network and preparing the input files.
 
